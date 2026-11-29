@@ -11,7 +11,10 @@ data class Partido(
     val rival: String,
     val posiciones: List<String>,
     val goles: Int,
-    val fecha: Date
+    val fecha: Date,
+    val documento: String = "",
+    val creador: String = "",
+    val foto: String = ""
 )
 
 fun fechaTexto(fecha: Date): String {

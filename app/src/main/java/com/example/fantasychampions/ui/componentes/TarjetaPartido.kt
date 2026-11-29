@@ -1,6 +1,5 @@
 package com.example.fantasychampions.ui.componentes
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.fantasychampions.model.Partido
 import com.example.fantasychampions.model.fechaTexto
@@ -50,11 +48,7 @@ fun TarjetaPartido(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                painter = painterResource(partido.jugador.imagen),
-                contentDescription = partido.jugador.nombre,
-                modifier = Modifier.size(62.dp)
-            )
+            FotoJugador(partido, Modifier.size(62.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(partido.jugador.nombre, style = MaterialTheme.typography.titleMedium)
                 Text("${partido.jugador.club} · ${partido.rival}", style = MaterialTheme.typography.bodySmall)

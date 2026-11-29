@@ -1,20 +1,19 @@
 package com.example.fantasychampions.ui.pantallas
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.fantasychampions.model.Partido
+import com.example.fantasychampions.ui.componentes.FotoJugador
 import com.example.fantasychampions.model.fechaTexto
 import java.util.Locale
 
 @Composable
-fun PantallaDetalle(partido: Partido, historial: List<Partido>, alVolver: () -> Unit) {
+fun PantallaDetalle(partido: Partido, historial: List<Partido>, alVolver: () -> Unit, alEditar: (() -> Unit)?) {
     val totalGoles = historial.sumOf { it.goles }
     val media = totalGoles.toDouble() / historial.size
 
@@ -23,11 +22,10 @@ fun PantallaDetalle(partido: Partido, historial: List<Partido>, alVolver: () -> 
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         TextButton(onClick = alVolver) { Text("← Volver") }
-        Image(
-            painter = painterResource(partido.jugador.imagen),
-            contentDescription = partido.jugador.nombre,
-            modifier = Modifier.size(150.dp)
-        )
+        if (alEditar != null) {
+            TextButton(onClick = alEditar) { Text("Editar partido") }
+        }
+        FotoJugador(partido, Modifier.size(150.dp))
         Text(partido.jugador.nombre, style = MaterialTheme.typography.headlineMedium)
         Text(partido.jugador.club, style = MaterialTheme.typography.titleMedium)
         Text("Partidos registrados: ${historial.size}")

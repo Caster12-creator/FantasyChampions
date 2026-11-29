@@ -10,4 +10,10 @@ data object Lista : NavKey
 data object NuevoPartido : NavKey
 
 @Serializable
-data class Detalle(val idPartido: Int) : NavKey
+data class Detalle(val idPartido: String) : NavKey
+
+@Serializable
+data class EditarPartido(val documento: String) : NavKey
+
+@Serializable
+data object EnviarSms : NavKey

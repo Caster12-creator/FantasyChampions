@@ -39,7 +39,7 @@ fun PantallaFormulario(
             estado.mostrarError = true
             return
         }
-        alGuardar(Partido(0, jugador, estado.rival, estado.posiciones.toList(), estado.goles.roundToInt(), Date(fecha),
+        alGuardar(Partido(jugador, estado.rival, estado.posiciones.toList(), estado.goles.roundToInt(), Date(fecha),
             documento = inicial?.documento.orEmpty(), foto = estado.foto.trim())) {
             estado.limpiar()
             alVolver()

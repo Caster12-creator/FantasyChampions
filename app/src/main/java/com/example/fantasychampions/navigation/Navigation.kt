@@ -13,6 +13,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.example.fantasychampions.model.Partido
 import com.example.fantasychampions.shared.PartidosViewModel
 import com.example.fantasychampions.ui.pantallas.PantallaDetalle
 import com.example.fantasychampions.ui.pantallas.PantallaFormulario
@@ -26,6 +27,10 @@ fun Navigation(usuario: String, alSalir: () -> Unit) {
     val partidos = estado.partidos
     val volver: () -> Unit = {
         if (pila.size > 1) pila.removeLastOrNull()
+    }
+
+    val guardar: (Partido, () -> Unit) -> Unit = { partido, alGuardar ->
+        estado.guardar(partido, usuario, alGuardar)
     }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
@@ -49,8 +54,7 @@ fun Navigation(usuario: String, alSalir: () -> Unit) {
                     )
                 }
                 entry<NuevoPartido> {
-                    PantallaFormulario(null, estado.guardando,
-                        { partido, alGuardar -> estado.guardar(partido, usuario, alGuardar) }, volver)
+                    PantallaFormulario(null, estado.guardando, guardar, volver)
                 }
                 entry<Detalle> { destino ->
                     val partido = partidos.find { it.documento == destino.idPartido }
@@ -67,8 +71,7 @@ fun Navigation(usuario: String, alSalir: () -> Unit) {
                 entry<EditarPartido> { destino ->
                     val partido = partidos.find { it.documento == destino.documento && it.creador == usuario }
                     if (partido != null) {
-                        PantallaFormulario(partido, estado.guardando,
-                            { cambio, alGuardar -> estado.guardar(cambio, usuario, alGuardar) }, volver)
+                        PantallaFormulario(partido, estado.guardando, guardar, volver)
                     } else {
                         TextButton(onClick = volver) { Text("Volver a los partidos") }
                     }

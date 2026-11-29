@@ -2,9 +2,6 @@ package com.example.fantasychampions.data
 
 import com.example.fantasychampions.R
 import com.example.fantasychampions.model.Jugador
-import com.example.fantasychampions.model.Partido
-import java.util.GregorianCalendar
-import java.util.TimeZone
 
 object JugadoresData {
     val clubes = listOf(
@@ -65,25 +62,4 @@ object JugadoresData {
     )
 
     val clubesConJugadores = jugadores.map { it.club }.distinct().sorted()
-
-    private fun fecha(mes: Int, dia: Int) =
-        GregorianCalendar(TimeZone.getTimeZone("UTC")).apply {
-            clear()
-            set(2026, mes - 1, dia)
-        }.time
-
-    private val delantero = listOf("Delantero")
-    private val centrocampista = listOf("Centrocampista")
-
-    val partidos = listOf(
-        Partido(1, douvikas, "Lens", delantero, 3, fecha(11, 4)),
-        Partido(2, gyokeres, "Slavia Praga", delantero, 1, fecha(11, 4)),
-        Partido(3, raphinha, "Aston Villa", delantero, 2, fecha(11, 3)),
-        Partido(4, doue, "Villarreal", delantero, 1, fecha(11, 3)),
-        Partido(5, douvikas, "Manchester United", delantero, 1, fecha(10, 21)),
-        Partido(6, foden, "AEK Atenas", centrocampista, 3, fecha(10, 20)),
-        Partido(7, wirtz, "Villarreal", centrocampista, 1, fecha(10, 20)),
-        Partido(8, jackson, "Fenerbahçe", delantero, 2, fecha(10, 14)),
-        Partido(9, mbappe, "Inter", delantero, 1, fecha(9, 8))
-    )
 }

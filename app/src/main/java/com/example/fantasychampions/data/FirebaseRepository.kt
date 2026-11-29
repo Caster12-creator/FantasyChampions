@@ -21,7 +21,7 @@ class FirebaseRepository {
                     val posiciones = (documento.get("posiciones") as? List<*>)
                         .orEmpty().filterIsInstance<String>()
                     Partido(
-                        0, jugador, documento.getString("rival").orEmpty(), posiciones,
+                        jugador, documento.getString("rival").orEmpty(), posiciones,
                         documento.getLong("goles")?.toInt() ?: 0, fecha,
                         documento.id, documento.getString("creador").orEmpty(),
                         documento.getString("foto").orEmpty()

@@ -6,7 +6,6 @@ import java.util.Locale
 import java.util.TimeZone
 
 data class Partido(
-    val id: Int,
     val jugador: Jugador,
     val rival: String,
     val posiciones: List<String>,

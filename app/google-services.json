@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "944910171646",
+    "project_id": "fantasychampions-be73b",
+    "storage_bucket": "fantasychampions-be73b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:944910171646:android:4733a462385b0a548ed4af",
+        "android_client_info": {
+          "package_name": "com.example.fantasychampions"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTmXiuH60qpfW2QVil2G-Tda9fuxus9XU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
